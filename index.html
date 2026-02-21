@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So The Sky Kitchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #964B00;
+            --secondary-color: #F7F7F7;
+            --accent-color: #FFC400;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--secondary-color);
+        }
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+        }
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .nav-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 2rem;
+        }
+        .hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero .rating {
+            margin-bottom: 2rem;
+        }
+        .hero .cta {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0 1rem;
+        }
+        .section {
+            padding: 5rem 2rem;
+        }
+        .section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .about p {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .menu-item {
+            background-color: #fff;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .menu-item h3 {
+            margin-top: 0;
+        }
+        .booking-form {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .booking-form input, .booking-form select {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+        }
+        .booking-form button[type="submit"] {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .contact {
+            text-align: center;
+        }
+        .contact iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+        .whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #25D366;
+            color: #fff;
+            padding: 1rem;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                padding: 0.5rem;
+            }
+            .nav-bar a {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <span>So The Sky Kitchen</span>
+        <div>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#booking">Booking</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    <section class="hero">
+        <div>
+            <h1>So The Sky Kitchen</h1>
+            <p class="rating">4/5 stars (2967 reviews)</p>
+            <button class="cta" onclick="document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });">Book a Table</button>
+            <button class="cta" onclick="document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });">View Menu</button>
+        </div>
+    </section>
+    <section id="about" class="section about">
+        <h2>About Us</h2>
+        <p class="fade-in">Indian & global dishes on a chic, garden-style rooftop with scenic views & a romantic vibe.</p>
+    </section>
+    <section id="menu" class="section menu-section">
+        <h2>Our Menu</h2>
+        <div class="menu">
+            <div class="menu-item fade-in">
+                <h3>Chicken Tikka Masala</h3>
+                <p>Marinated chicken cooked in a rich, creamy tomato sauce.</p>
+                <p>$$</p>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Palak Paneer</h3>
+                <p>Spinach curry with paneer, garlic, and spices.</p>
+                <p>$</p>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Sag Aloo</h3>
+                <p>Mustard greens curry with potatoes, garlic, and spices.</p>
+                <p>$</p>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Dal Makhani</h3>
+                <p>Black lentils and kidney beans in a creamy tomato sauce.</p>
+                <p>$</p>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Garlic Naan</h3>
+                <p>Leavened flatbread with garlic butter.</p>
+                <p>$</p>
+            </div>
+        </div>
+    </section>
+    <section id="booking" class="section booking">
+        <h2>Book a Table</h2>
+        <form class="booking-form" action="https://formspree.io/f/REPLACE_FORM_ID" method="post">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="tel" name="phone" placeholder="Phone" required>
+            <input type="date" name="date" required>
+            <select name="time" required>
+                <option value="">Select Time</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="1:00 PM">1:00 PM</option>
+                <option value="2:00 PM">2:00 PM</option>
+                <option value="7:00 PM">7:00 PM</option>
+                <option value="8:00 PM">8:00 PM</option>
+                <option value="9:00 PM">9:00 PM</option>
+            </select>
+            <select name="guests" required>
+                <option value="">Number of Guests</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6+">6+</option>
+            </select>
+            <button type="submit">Book Now</button>
+        </form>
+    </section>
+    <section id="contact" class="section contact">
+        <h2>Get in Touch</h2>
+        <p>Phone: +91 40 2355 8004</p>
+        <p>Address: 4th floor, No.550-F, Aryans building, Road No. 92, Jubilee Hills, Hyderabad, Telangana 500033, India</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.502760983495!2d78.41453271487655!3d17.41620418806534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb999b5d13333d%3A0x4201ba16ca5f470!2sSo%20The%20Sky%20Kitchen!5e0!3m2!1sen!2sin!4v1687341111111!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+    <a href="https://wa.me/914023558004" class="whatsapp" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm2.31-7.65c.14-.14.14-.36 0-.5l-1.54-1.54c-.14-.14-.36-.14-.5 0l-1.21 1.21c-.14.14-.29.14-.43 0L6.3 9.65c-.29-.29-.29-.76 0-1.05l1.54-1.54c.29-.29.29-.76 0-1.05L7.3 5.47c-.29-.29-.29-.76 0-1.05.29-.29.76-.29 1.05 0l6.42 6.42c.29.29.29.76 0 1.05l-1.54 1.54c-.14.14-.14.36 0 .5l1.21 1.21c.14.14.29.14.43 0l1.21-1.21c.14-.14.36-.14.5 0z"/></svg>
+    </a>
+    <footer class="footer">
+        <p>&copy; 2023 So The Sky Kitchen. All rights reserved.</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.5 });
+            fadeInElements.forEach((element) => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
